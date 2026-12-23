@@ -1,0 +1,19 @@
+name: Buat APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: unzip -o LensaWarna.zip -d app-src && cd app-src && gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app-src/build/outputs/apk/debug/*.apk
